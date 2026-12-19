@@ -1,0 +1,26 @@
+
+name: Build Rook for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compile Rook
+        run: cargo build --release
+
+      - name: Upload Windows executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rook-Windows-Build
+          path: target/release/*.exe
+          if-no-files-found: error
